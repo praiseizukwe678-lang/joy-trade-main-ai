@@ -1,1 +1,0 @@
-window.JOYTrade={ask:async(baseUrl,message)=>{let r=await fetch(baseUrl.replace(/\/$/,'')+'/api/chat',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});let j=await r.json();if(!r.ok)throw Error(j.error||'JOY API error');return j}};
