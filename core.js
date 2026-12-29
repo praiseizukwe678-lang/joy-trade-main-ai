@@ -1,0 +1,4 @@
+function riskMoney(balance,pct){return Number(balance)*Number(pct)/100}
+function lotSize(risk,entry,stop,s){if(!s||![s.contract,s.tick_size,s.tick_value,s.min_lot,s.lot_step].every(x=>Number(x)>0)||!s.source)return{ok:false,reason:'Verified contract size, tick size, tick value per lot, minimum lot, lot step and source are required.'};let loss=Math.abs(entry-stop)/s.tick_size*s.tick_value;if(!loss)return{ok:false,reason:'Entry and stop must differ'};let lot=Math.floor((risk/loss)/s.lot_step)*s.lot_step;lot=+lot.toFixed(8);if(lot<s.min_lot)return{ok:false,reason:'Calculated lot is below broker minimum; rounding up would exceed risk.'};return{ok:true,lot,estimatedRisk:lot*loss}}
+function fallbackDecision(missing,conflict,dailyLimitHit){return missing||conflict||dailyLimitHit?'WAIT':null}
+module.exports={riskMoney,lotSize,fallbackDecision};
