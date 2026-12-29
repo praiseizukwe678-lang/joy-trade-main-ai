@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JOY TRADE AI</title><style>body{font-family:system-ui;background:#0f172a;color:#fff;margin:0;padding:16px}input,select,textarea,button{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:0}button{background:#22c55e;font-weight:700} .card{background:#1e293b;padding:14px;border-radius:12px;margin:10px 0}pre{white-space:pre-wrap;background:#020617;padding:10px;border-radius:8px}</style></head><body>
+<h2>JOY TRADE AI ✨</h2>
+<div class="card" id="loginCard"><h3>Login</h3><input id="email" placeholder="Email"><input id="pw" type="password" placeholder="Password"><button onclick="login()">Login</button><p id="loginMsg"></p></div>
+<div class="card"><h3>Settings</h3><input id="bal" type="number" placeholder="Balance"><input id="risk" type="number" placeholder="Risk % e.g 2"><button onclick="saveSettings()">Save Settings</button><button onclick="loadSettings()">Load Settings</button><pre id="settingsOut"></pre></div>
+<div class="card"><h3>Ask JOY (Chat)</h3><textarea id="msg" placeholder="e.g Analyse XAUUSD, should I buy?"></textarea><button onclick="ask()">Ask JOY</button><pre id="chatOut"></pre></div>
+<div class="card"><h3>Lot Size Calculator</h3><select id="sym"><option>XAUUSD</option><option>BTCUSD</option></select><input id="entry" type="number" placeholder="Entry"><input id="stop" type="number" placeholder="Stop Loss"><button onclick="lot()">Calculate Lot</button><pre id="lotOut"></pre></div>
+<div class="card"><h3>Open Trades</h3><button onclick="loadTrades()">Load Trades</button><pre id="tradesOut"></pre></div>
+<script>
+async function login(){let r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.value,password:pw.value})});let j=await r.json();loginMsg.textContent=r.ok?'Logged in as '+j.email:JSON.stringify(j)}
+async function saveSettings(){let r=await fetch('/api/settings',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({balance:+bal.value,risk:+risk.value})});settingsOut.textContent=JSON.stringify(await r.json(),null,2)}
+async function loadSettings(){let r=await fetch('/api/settings');settingsOut.textContent=JSON.stringify(await r.json(),null,2)}
+async function ask(){chatOut.textContent='Thinking...';let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg.value})});chatOut.textContent=JSON.stringify(await r.json(),null,2)}
+async function lot(){let r=await fetch('/api/lot-size',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({symbol:sym.value,entry:+entry.value,stop:+stop.value})});lotOut.textContent=JSON.stringify(await r.json(),null,2)}
+async function loadTrades(){let r=await fetch('/api/trades');tradesOut.textContent=JSON.stringify(await r.json(),null,2)}
+</script></body></html>
